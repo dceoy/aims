@@ -68,3 +68,21 @@ jobs:
           for CAL in data/calendars/*.json; do
             uv run python -m aims.validate_calendar --input "$CAL"
           done
+  dependabot-auto-merge:
+    if: >
+      github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    needs:
+      - github-actions-lint-and-scan
+      - markdown-lint
+      - python-lint-and-scan
+      - python-test
+      - validate-market-data-config
+    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+      checks: read
+      statuses: read
+    with:
+      unconditional: true

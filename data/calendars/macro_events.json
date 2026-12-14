@@ -1,18 +1,6 @@
 {
   "events": [
     {
-      "asset_classes": [
-        "equity_index",
-        "equity",
-        "commodity"
-      ],
-      "canonical_ids": [],
-      "category": "central_bank",
-      "date": "2026-12-09",
-      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "title": "FOMC rate decision"
-    },
-    {
       "asset_classes": [],
       "canonical_ids": [
         "cac",
@@ -445,7 +433,7 @@
   "metadata": {
     "calendar_id": "macro_events",
     "source": "Official Fed, ECB, and BOJ schedules; see OPERATIONS.md",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-14"
   },
   "version": "1.0.0"
 }

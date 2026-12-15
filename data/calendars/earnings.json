@@ -134,7 +134,7 @@
   "metadata": {
     "calendar_id": "earnings",
     "source": "yfinance get_earnings_dates via update_calendars.py",
-    "updated_at": "2026-11-23"
+    "updated_at": "2026-12-14"
   },
   "version": "1.0.0"
 }

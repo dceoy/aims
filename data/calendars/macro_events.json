@@ -3,31 +3,6 @@
     {
       "asset_classes": [],
       "canonical_ids": [
-        "cac",
-        "dax",
-        "stoxx50"
-      ],
-      "category": "central_bank",
-      "date": "2026-12-17",
-      "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "title": "ECB monetary policy decision"
-    },
-    {
-      "asset_classes": [],
-      "canonical_ids": [
-        "mufg",
-        "nkx",
-        "sony",
-        "toyota"
-      ],
-      "category": "central_bank",
-      "date": "2026-12-18",
-      "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "title": "BOJ monetary policy decision"
-    },
-    {
-      "asset_classes": [],
-      "canonical_ids": [
         "mufg",
         "nkx",
         "sony",
@@ -262,18 +237,6 @@
     {
       "asset_classes": [],
       "canonical_ids": [
-        "cac",
-        "dax",
-        "stoxx50"
-      ],
-      "category": "central_bank",
-      "date": "2027-10-28",
-      "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "title": "ECB monetary policy decision"
-    },
-    {
-      "asset_classes": [],
-      "canonical_ids": [
         "mufg",
         "nkx",
         "sony",
@@ -433,7 +396,7 @@
   "metadata": {
     "calendar_id": "macro_events",
     "source": "Official Fed, ECB, and BOJ schedules; see OPERATIONS.md",
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-21"
   },
   "version": "1.0.0"
 }

@@ -407,3 +407,26 @@ def test_cli_universe_and_render_report(
     # error handling returns exit code 1
     assert cfd_screening.main(["universe", "--csv", str(tmp_path / "missing.csv")]) == 1
     assert "ERROR:" in capsys.readouterr().err
+
+
+def test_detect_git_commit_success_and_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    csv_path = tmp_path / "cfd_instruments.csv"
+    _write_csv(csv_path, _sample_rows())
+
+    class _FakeProc:
+        stdout = "abc9999\n"
+
+    monkeypatch.setattr(
+        cfd_screening.subprocess,
+        "run",
+        lambda *_a, **_kw: _FakeProc(),
+    )
+    assert cfd_screening._detect_git_commit(csv_path) == "abc9999"
+
+    def _raise(*_a: object, **_kw: object) -> object:
+        raise FileNotFoundError
+
+    monkeypatch.setattr(cfd_screening.subprocess, "run", _raise)
+    assert cfd_screening._detect_git_commit(csv_path) == ""

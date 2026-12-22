@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
@@ -88,6 +89,26 @@ def _ordered_unique(values: list[str]) -> list[str]:
     return out
 
 
+def _detect_git_commit(csv_path: Path) -> str:
+    try:
+        proc = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(csv_path.resolve().parent),
+                "rev-parse",
+                "--short",
+                "HEAD",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return ""
+    return proc.stdout.strip()
+
+
 def _merge_groups(rows: list[dict[str, str]]) -> list[list[dict[str, str]]]:
     parent = list(range(len(rows)))
 
@@ -136,6 +157,7 @@ def build_universe(csv_path: Path, commit: str = "") -> dict[str, Any]:
         msg = f"CSV has no data rows: {csv_path}"
         raise ValueError(msg)
 
+    resolved_commit = commit.strip() or _detect_git_commit(csv_path)
     broker_counts = Counter(
         row.get("broker", "").strip() for row in rows if row.get("broker", "").strip()
     )
@@ -180,7 +202,7 @@ def build_universe(csv_path: Path, commit: str = "") -> dict[str, Any]:
     return {
         "generated_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "source_csv": str(csv_path),
-        "commit": commit,
+        "commit": resolved_commit,
         "total_rows": len(rows),
         "unique_instruments": len(instruments),
         "broker_counts": dict(sorted(broker_counts.items())),
@@ -368,6 +390,7 @@ def _cmd_universe(args: argparse.Namespace) -> int:
             "unique_instruments": universe["unique_instruments"],
             "category_counts": universe["category_counts"],
             "query_group_count": len(universe["query_groups"]),
+            "query_groups": universe["query_groups"],
         }
         sys.stdout.write(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     else:

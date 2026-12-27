@@ -19,26 +19,29 @@ jobs:
     permissions:
       actions: read
       contents: read
+      pull-requests: write
       security-events: write
-    uses: dceoy/gha-for-devops/.github/workflows/github-actions-lint-and-scan.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    uses: dceoy/gha-for-devops/.github/workflows/github-actions-lint-and-scan.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       search-path: .github/workflows
       go-version: stable
       python-version: 3.x
   markdown-lint:
-    uses: dceoy/gha-for-devops/.github/workflows/markdown-lint.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    uses: dceoy/gha-for-devops/.github/workflows/markdown-lint.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       search-path: .
   python-lint-and-scan:
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/python-package-lint-and-scan.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+      pull-requests: write
+      security-events: write
+    uses: dceoy/gha-for-devops/.github/workflows/python-package-lint-and-scan.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       package-path: .
   python-test:
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/python-package-test.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    uses: dceoy/gha-for-devops/.github/workflows/python-package-test.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       package-path: .
   validate-market-data-config:
@@ -77,7 +80,7 @@ jobs:
       - python-lint-and-scan
       - python-test
       - validate-market-data-config
-    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     permissions:
       contents: write
       pull-requests: write

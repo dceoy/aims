@@ -3,22 +3,22 @@
     {
       "asset_classes": [],
       "canonical_ids": [
-        "unh"
-      ],
-      "category": "earnings",
-      "date": "2027-01-12",
-      "source": "yfinance",
-      "title": "UNH earnings release"
-    },
-    {
-      "asset_classes": [],
-      "canonical_ids": [
         "jpm"
       ],
       "category": "earnings",
       "date": "2027-01-14",
       "source": "yfinance",
       "title": "JPM earnings release"
+    },
+    {
+      "asset_classes": [],
+      "canonical_ids": [
+        "unh"
+      ],
+      "category": "earnings",
+      "date": "2027-01-15",
+      "source": "yfinance",
+      "title": "UNH earnings release"
     },
     {
       "asset_classes": [],
@@ -134,7 +134,7 @@
   "metadata": {
     "calendar_id": "earnings",
     "source": "yfinance get_earnings_dates via update_calendars.py",
-    "updated_at": "2026-12-21"
+    "updated_at": "2026-12-28"
   },
   "version": "1.0.0"
 }

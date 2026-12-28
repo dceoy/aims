@@ -381,7 +381,10 @@ def _cmd_universe(args: argparse.Namespace) -> int:
     output = json.dumps(universe, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         out_path = Path(args.out)
+        # The output path is the invoking user's own command-line argument.
+        # bearer:disable python_lang_path_traversal
         out_path.parent.mkdir(parents=True, exist_ok=True)
+        # bearer:disable python_lang_path_traversal
         out_path.write_text(output, encoding="utf-8")
         summary = {
             "out": str(out_path),
@@ -399,16 +402,21 @@ def _cmd_universe(args: argparse.Namespace) -> int:
 
 
 def _cmd_render_report(args: argparse.Namespace) -> int:
+    # Input and output paths are the invoking user's own command-line arguments.
+    # bearer:disable python_lang_path_traversal
     universe = cast(
         "dict[str, Any]", json.loads(Path(args.universe).read_text(encoding="utf-8"))
     )
+    # bearer:disable python_lang_path_traversal
     payload = cast(
         "dict[str, Any]", json.loads(Path(args.signals).read_text(encoding="utf-8"))
     )
     report = render_report(universe, payload, target_date=args.date)
     if args.out:
         out_path = Path(args.out)
+        # bearer:disable python_lang_path_traversal
         out_path.parent.mkdir(parents=True, exist_ok=True)
+        # bearer:disable python_lang_path_traversal
         out_path.write_text(report, encoding="utf-8")
     sys.stdout.write(report)
     return 0

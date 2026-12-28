@@ -39,6 +39,7 @@ EVENT_CATEGORIES: Final[frozenset[str]] = frozenset({
 _DEFAULT_EARNINGS_OUTPUT: Final[Path] = Path("data/calendars/earnings.json")
 _EARNINGS_FETCH_LIMIT: Final[int] = 12
 
+# bearer:disable object
 FetchEarnings = Callable[[str], list[str]]
 
 
